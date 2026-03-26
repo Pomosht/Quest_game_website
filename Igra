@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<title>Quest City</title>
+<style>
+  body { font-family: Arial; text-align: center; background:#f0f0f0; }
+  #game { margin-top:20px; }
+  .btn { padding:10px 20px; margin:10px; cursor:pointer; border:none; border-radius:8px; }
+  .good { background:green; color:white; }
+  .bad { background:red; color:white; }
+  #stats { margin-top:20px; }
+</style>
+</head>
+<body>
+
+<h1>🏙️ Quest City</h1>
+<p>Прави добри дела и развивай града!</p>
+
+<div id="game">
+  <p id="quest">Натисни бутон за мисия</p>
+  <button class="btn good" onclick="startQuest()">Нова мисия</button>
+</div>
+
+<div id="choices"></div>
+
+<div id="stats">
+  <p>⭐ Точки: <span id="points">0</span></p>
+  <p>🏡 Ниво на града: <span id="level">1</span></p>
+</div>
+
+<script>
+let points = 0;
+let level = 1;
+
+const quests = [
+  {
+    text: "Виждаш боклук в парка. Какво правиш?",
+    choices: [
+      { text: "Почистваш", effect: 10 },
+      { text: "Игнорираш", effect: -5 }
+    ]
+  },
+  {
+    text: "Възрастен човек има нужда от помощ",
+    choices: [
+      { text: "Помагаш", effect: 15 },
+      { text: "Подминаваш", effect: -10 }
+    ]
+  },
+  {
+    text: "Организира се благотворително събитие",
+    choices: [
+      { text: "Участваш", effect: 20 },
+      { text: "Не ти пука", effect: -5 }
+    ]
+  }
+];
+
+function startQuest() {
+  const q = quests[Math.floor(Math.random() * quests.length)];
+  document.getElementById('quest').innerText = q.text;
+
+  const choicesDiv = document.getElementById('choices');
+  choicesDiv.innerHTML = "";
+
+  q.choices.forEach(choice => {
+    const btn = document.createElement('button');
+    btn.innerText = choice.text;
+    btn.className = "btn";
+    btn.onclick = () => applyChoice(choice.effect);
+    choicesDiv.appendChild(btn);
+  });
+}
+
+function applyChoice(effect) {
+  points += effect;
+
+  if (points >= level * 50) {
+    level++;
+    alert("🎉 Градът ти се разви! Ново ниво: " + level);
+  }
+
+  document.getElementById('points').innerText = points;
+  document.getElementById('level').innerText = level;
+
+  document.getElementById('choices').innerHTML = "";
+  document.getElementById('quest').innerText = "Избери нова мисия";
+}
+</script>
+
+</body>
+</html>
