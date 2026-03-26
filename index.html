@@ -1,14 +1,68 @@
-<!DOCTYPE <!DOCTYPE html>
-<html lang="en">
-  <head>
+<!DOCTYPE html>
+<html lang="bg">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title></title>
+    <title>Quest Map - RPG Adventure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link href="index.css" rel="stylesheet">
-  </head>
-  <body>
-    test
-  </body>
-  <script src="index.js"></script>
-</html>>
+</head>
+<body>
+    <nav class="nav_bar">
+        <div class="brand">QuestMap</div>
+        
+        <div class="auth_buttons">
+            <button id="loginBtn" class="btn-secondary">Вход</button>
+            <button id="signupBtn" class="btn-primary">Започни Приключението</button>
+        </div>
+    </nav>
 
+    <main class="map-container">
+        <div class="hero-text">
+            <h1>Твоето приключение започва тук</h1>
+            <p>Изпълнявай куестове, трупай XP и изследвай света.</p>
+        </div>
+    </main>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeLogin">&times;</span>
+            <h2>Продължи приключението</h2>
+            <form action="#">
+                <div class="input-group">
+                    <label>email/username</label>
+                    <input type="text" placeholder="Приключенец" required>
+                </div>
+                <div class="input-group">
+                    <label>passwprd</label>
+                    <input type="password" placeholder="********" required>
+                </div>
+                <button type="submit" class="submit-btn btn-primary">Влез в акаунта</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeSignup">&times;</span>
+            <h2>Създай нов герой</h2>
+            <form action="#">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" placeholder="Hero123" required>
+                </div>
+                <div class="input-group">
+                    <label>Твоят магически имейл</label>
+                    <input type="email" placeholder="email@domain.com" required>
+                </div>
+                <div class="input-group">
+                    <label>password</label>
+                    <input type="password" placeholder="********" required>
+                </div>
+                <button type="submit" class="submit-btn btn-primary">Регистрирай се за XP</button>
+            </form>
+        </div>
+    </div>
+    <script src="index.js"></script>
+</body>
+</html
